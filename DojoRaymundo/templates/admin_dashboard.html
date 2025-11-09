@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Alunos Cadastrados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/paineladm.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Alunos Matriculados</h1>
+
+        {% for alunos in alunos %}
+            <div class="card-aluno">
+                <h2>{{ alunos['nome'] }}</h2>
+                <p>Email: {{ alunos['email'] }}</p>
+                <p>Faixa: {{ alunos['faixa'] }}</p>
+                <p>Telefone: {{ alunos['telefone'] }}</p>
+            </div>
+        {% else %}
+            <p>Nenhum aluno cadastrado ainda.</p>
+        {% endfor %}
+
+        <a href="{{ url_for('home') }}" class="button">Voltar para Home</a>
+    </div>
+</body>
+</html>

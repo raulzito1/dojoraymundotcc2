@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- O seu link CSS já estava correto! -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/instrutor.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <title>Inscrição de Instrutor</title>
+</head>
+<body>
+<div class="container">
+  <h1>Inscrição para Instrutor</h1>
+
+  <!--
+    MUDANÇA 1: O 'action' foi corrigido para usar url_for.
+    O 'enctype' é essencial para o upload de fotos.
+  -->
+  <form action="{{ url_for('instrutor') }}" method="POST" enctype="multipart/form-data">
+
+    <div class="form-group">
+      <label for="nome">Nome Completo:</label>
+      <input type="text" id="nome" name="nome" required maxlength="100">
+    </div>
+
+    <div class="form-group">
+      <label for="faixa">Faixa/Nível de Habilidade:</label>
+      <input type="text" id="faixa" name="faixa" required maxlength="100">
+    </div>
+
+    <div class="form-group">
+      <label for="bio">Mini Biografia (Máx. 100 caracteres):</label>
+      <textarea id="bio" name="bio" rows="4" required maxlength="100"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="foto">Obiservação:</label>
+      <!-- O 'name="foto"' é importante para o app.py -->
+      <input type="text" id="foto" name="foto">
+    </div>
+
+    <div class="form-actions">
+      <!-- MUDANÇA 2: Link 'Voltar' corrigido -->
+      <a href="{{ url_for('inscricao') }}" class="btn-ghost">Voltar</a>
+
+      <!-- MUDANÇA 3: O link <a> 'Finalizar' virou um <button type="submit"> -->
+      <button type="submit" class="btn-ghost">Finalizar</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="admin-header">
+        <a href="{{ url_for('index') }}" class="admin-back-link">&larr; Voltar ao Site</a>
+
+        <h1>Painel Administrativo</h1>
+        <p>Visão geral de todos os cadastros</p>
+    </header>
+
+    <div class="admin-container">
+
+        <h2>Alunos Matriculados ({{ alunos|length }})</h2>
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>Faixa</th>
+                        <th>Data Nasc.</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for aluno in alunos %}
+                    <tr>
+                        <td>{{ aluno['id_aluno'] }}</td>
+                        <td>{{ aluno['nome'] }}</td>
+                        <td>{{ aluno['email'] }}</td>
+                        <td>{{ aluno['telefone'] }}</td>
+                        <td>{{ aluno['faixa'] }}</td>
+                        <td>{{ aluno['data_nascimento'] }}</td>
+                        <td class="action-buttons">
+                            <a href="{{ url_for('editar_aluno', id=aluno['id_aluno']) }}" class="btn btn-edit">Editar</a>
+                            <a href="{{ url_for('excluir_aluno', id=aluno['id_aluno']) }}" class="btn btn-delete" onclick="return confirm('Tem certeza que deseja excluir este aluno?');">Excluir</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">Nenhum aluno cadastrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 style="margin-top: 40px;">Instrutores ({{ instrutores|length }})</h2>
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Faixa</th>
+                        <th>Bio</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for instrutor in instrutores %}
+                    <tr>
+                        <td>{{ instrutor['id_instrutor'] }}</td>
+                        <td>{{ instrutor['nome'] }}</td>
+                        <td>{{ instrutor['faixa'] }}</td>
+                        <td>{{ instrutor['bio'][:50] + '...' if instrutor['bio']|length > 50 else instrutor['bio'] }}</td>
+                        <td class="action-buttons">
+                            <a href="{{ url_for('editar_instrutor', id=instrutor['id_instrutor']) }}" class="btn btn-edit">Editar</a>
+                            <a href="{{ url_for('excluir_instrutor', id=instrutor['id_instrutor']) }}" class="btn btn-delete" onclick="return confirm('Tem certeza que deseja excluir este instrutor?');">Excluir</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">Nenhum instrutor cadastrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 style="margin-top: 40px;">Modalidades ({{ modalidades|length }})</h2>
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Faixa Etária</th>
+                        <th>Descrição</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mod in modalidades %}
+                    <tr>
+                        <td>{{ mod['id_modalidade'] }}</td>
+                        <td>{{ mod['nome'] }}</td>
+                        <td>{{ mod['faixa_etaria'] }}</td>
+                        <td>{{ mod['descricao'][:50] + '...' if mod['descricao']|length > 50 else mod['descricao'] }}</td>
+                        <td class="action-buttons">
+                            <a href="{{ url_for('editar_modalidade', id=mod['id_modalidade']) }}" class="btn btn-edit">Editar</a>
+                            <a href="{{ url_for('excluir_modalidade', id=mod['id_modalidade']) }}" class="btn btn-delete" onclick="return confirm('Tem certeza que deseja excluir esta modalidade?');">Excluir</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">Nenhuma modalidade cadastrada.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2 style="margin-top: 40px;">Mensagens de Contato ({{ contatos|length }})</h2>
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>Mensagem</th>
+                        <th>Data</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for msg in contatos %}
+                    <tr>
+                        <td>{{ msg['id_contato'] }}</td>
+                        <td>{{ msg['nome'] }}</td>
+                        <td>{{ msg['email'] }}</td>
+                        <td>{{ msg['telefone'] }}</td>
+                        <td>{{ msg['mensagem'] }}</td>
+                        <td>{{ msg['data_envio'] }}</td>
+                        <td class="action-buttons">
+                            <a href="{{ url_for('excluir_contato', id=msg['id_contato']) }}" class="btn btn-delete" onclick="return confirm('Tem certeza que deseja excluir esta mensagem?');">Excluir</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">Nenhuma mensagem de contato recebida.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
